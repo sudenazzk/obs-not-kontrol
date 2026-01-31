@@ -1,0 +1,25 @@
+name: OBS Not Kontrol
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repo klonla
+        uses: actions/checkout@v3
+
+      - name: Python kur
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Kütüphaneleri kur
+        run: pip install requests beautifulsoup4
+
+      - name: OBS kontrol scripti
+        run: python kontrol.py
